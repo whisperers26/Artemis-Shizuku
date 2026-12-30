@@ -8,4 +8,19 @@
     <string name="scan_samsung_active">Samsung Device Sync paused for this session.</string>
     <string name="scan_in_use">End the stream before restoring settings.</string>
     <string name="scan_restored">No changes pending. Device settings are restored.</string>
+    <string name="scan_category">Wi-Fi scan controls</string>
+    <string name="scan_access">Shizuku access</string>
+    <string name="scan_ready">Authorized. Tap to open Shizuku.</string>
+    <string name="scan_grant">Tap to authorize Artemis Shizuku for device controls.</string>
+    <string name="scan_start">Tap to open or install Shizuku. Start it again after a reboot.</string>
+    <string name="scan_samsung">Pause Samsung Device Sync</string>
+    <string name="scan_samsung_summary">Disable MCFDeviceSync during streaming to prevent scheduled Wi-Fi scans. This also pauses Samsung cross-device features.</string>
+    <string name="scan_location">Pause tablet Location</string>
+    <string name="scan_location_summary">Turn off Location for all apps while streaming. This may reduce Google location scans and affects navigation. Google Play services stays on.</string>
+    <string name="scan_test">Test for 15 seconds</string>
+    <string name="scan_stop_test">End test and restore now</string>
+    <string name="scan_test_summary">Apply the selected changes immediately. Leaving settings ends the test.</string>
+    <string name="scan_choose">Select at least one scan control to test.</string>
+    <string name="scan_restore">Restore device settings</string>
+    <string name="scan_restore_summary">Retry restoring the original settings after an interrupted session. Keep Shizuku running until restoration finishes.</string>
 </resources>

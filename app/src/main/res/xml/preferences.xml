@@ -220,6 +220,38 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:key="category_scan_controls"
+        android:title="@string/scan_category"
+        app:iconSpaceReserved="false">
+        <Preference
+            android:key="scan_access"
+            android:title="@string/scan_access"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            android:key="stream_pause_mcf"
+            android:defaultValue="false"
+            android:title="@string/scan_samsung"
+            android:summary="@string/scan_samsung_summary"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            android:key="stream_pause_location"
+            android:defaultValue="false"
+            android:title="@string/scan_location"
+            android:summary="@string/scan_location_summary"
+            app:iconSpaceReserved="false" />
+        <Preference
+            android:key="scan_test"
+            android:title="@string/scan_test"
+            android:summary="@string/scan_test_summary"
+            app:iconSpaceReserved="false" />
+        <Preference
+            android:key="scan_restore"
+            android:title="@string/scan_restore"
+            android:summary="@string/scan_restore_summary"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:title="@string/category_audio_settings"
         app:iconSpaceReserved="false">
         <ListPreference
