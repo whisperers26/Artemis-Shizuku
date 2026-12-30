@@ -1,3 +1,46 @@
+# Artemis Shizuku
+
+## What this fork solves
+
+**Does your Apollo stream freeze for a few seconds every few minutes, even when the performance overlay shows no packet loss?** On a Galaxy Tab S11 Ultra, these stalls coincided with background Wi-Fi scans by Samsung's MCFDeviceSync. A manual scan reproduced the same stutter. During a 30-minute test with that service disabled, we saw no repeat of the Samsung scan pattern.
+
+This fork of [Artemis v20.3.0-experimental.9](https://github.com/ClassicOldSong/moonlight-android/tree/v20.3.0-experimental.9) uses [Shizuku](https://shizuku.rikka.app/) to pause selected sources of scans when a stream connects and restore the previous settings when it disconnects. Both switches are independent and **off by default**.
+
+| Setting | What changes during a stream |
+| --- | --- |
+| **Pause Samsung Device Sync** | Temporarily disables MCFDeviceSync (`com.samsung.android.mcfds`). Samsung cross-device features that depend on it pause too. Try this first. |
+| **Pause tablet Location** | Turns off Android Location for **all apps**. This may reduce separate network-location scans from Google Play services. It affects navigation and device finding. Google Play services stays enabled, and some scans can still occur. |
+
+These controls target scan-related stalls. Other causes of stutter, such as host frame pacing or Wi-Fi congestion, can still affect playback.
+
+## Set up the controls
+
+1. Install **Artemis Shizuku** alongside Artemis. The fork has its own settings and pairing, so pair it with your PC separately.
+2. Start Shizuku using its [setup guide](https://shizuku.rikka.app/guide/setup/). Use the primary Android profile (user 0). After a reboot, start Shizuku again.
+3. In Artemis Shizuku, open **Settings → Wi-Fi scan controls → Shizuku access**. Authorize only a build you trust. This grants shell-level access when Shizuku runs through ADB.
+4. Enable **Pause Samsung Device Sync** and tap **Test for 15 seconds**. Leaving settings ends the test early. Try **Pause tablet Location** separately if you suspect location scans.
+5. Connect normally. Keep Shizuku running until the stream ends. Streaming still works without Shizuku, but the controls will be unavailable.
+
+### Recovery
+
+The app records which settings need restoring before it changes them. A separate Shizuku service attempts to restore them if the client crashes. If the device reboots or Shizuku stops mid-stream, settings can remain paused. Restart Shizuku, reopen the fork and tap **Restore device settings** under **Wi-Fi scan controls**. Check that your settings are back before clearing app data or uninstalling.
+
+### Build this fork
+
+Use JDK 21, Android SDK 36 and NDK 27.0.12077973. The minimum Android version is 7.0. Availability of each control depends on the device and firmware.
+
+```sh
+git clone --recurse-submodules https://github.com/whisperers26/Artemis-Shizuku.git
+cd Artemis-Shizuku
+./gradlew :app:testNonRoot_gameDebugUnitTest :app:assembleNonRoot_gameRelease
+```
+
+On Windows, use `gradlew.bat`. Sign the APK for your device under `app/build/outputs/apk/nonRoot_game/release/` with your own key. Keep the same key for future updates.
+
+---
+
+*The original Artemis README follows. Its download links and release information refer to upstream Artemis.*
+
 # Artemis Android
 
 Previously named Moonlight Noir
