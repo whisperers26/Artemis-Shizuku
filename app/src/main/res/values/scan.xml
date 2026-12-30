@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_restore_pending">Restore device settings in Artemis Shizuku after restarting and authorizing Shizuku.</string>
+    <string name="scan_unavailable">Scan controls unavailable. Streaming will continue. Check Shizuku access in settings.</string>
+    <string name="scan_unchanged">No scan controls applied. Selected services are already off or unavailable.</string>
+    <string name="scan_both_active">Samsung Device Sync and tablet Location paused for this session.</string>
+    <string name="scan_location_active">Tablet Location paused for this session.</string>
+    <string name="scan_samsung_active">Samsung Device Sync paused for this session.</string>
+    <string name="scan_in_use">End the stream before restoring settings.</string>
+    <string name="scan_restored">No changes pending. Device settings are restored.</string>
+</resources>

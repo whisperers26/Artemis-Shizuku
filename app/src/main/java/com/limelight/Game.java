@@ -8,6 +8,7 @@ import static com.limelight.utils.ExternalDisplayControlActivity.closeExternalDi
 import static com.limelight.utils.ServerHelper.getActiveDisplay;
 import static com.limelight.utils.ServerHelper.getSecondaryDisplay;
 
+import com.limelight.scan.ScanSession;
 import com.limelight.binding.PlatformBinding;
 import com.limelight.binding.audio.AndroidAudioRenderer;
 import com.limelight.binding.input.ControllerHandler;
@@ -186,6 +187,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
     public NvConnection conn;
     private SpinnerDialog spinner;
     private boolean displayedFailureDialog = false;
+    private final ScanSession scanSession = new ScanSession();
     private boolean connecting = false;
     public boolean connected = false;
     private boolean autoEnterPip = false;
@@ -1700,6 +1702,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
 
     @Override
     protected void onDestroy() {
+        scanSession.stop(this);
         super.onDestroy();
 
         instance = null;
@@ -3437,6 +3440,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
     }
 
     private void stopConnection() {
+        scanSession.stop(this);
         if (connecting || connected) {
             connecting = connected = false;
             updatePipAutoEnter();
@@ -3546,6 +3550,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
 
     @Override
     public void connectionTerminated(final int errorCode) {
+        scanSession.stop(this);
         // Perform a connection test if the failure could be due to a blocked port
         // This does network I/O, so don't do it on the main thread.
         final int portFlags = MoonBridge.getPortFlagsFromTerminationErrorCode(errorCode);
@@ -3689,6 +3694,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
 
                 // Update GameManager state to indicate we're in game
                 UiHelper.notifyStreamConnected(Game.this);
+                scanSession.start(Game.this);
 
                 // Sync local clipboard to host
                 handleFocusChange(true);
